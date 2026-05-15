@@ -1,8 +1,8 @@
 # PDF Combine
 
-[![Latest Version](https://img.shields.io/packagist/v/tudor/pdfcombine.svg)](https://packagist.org/packages/tudor/pdfcombine)
-[![License](https://img.shields.io/packagist/l/tudor/pdfcombine.svg)](https://github.com/tudorr89/pdfcombiner/blob/main/LICENSE)
-[![PHP Version](https://img.shields.io/packagist/php-v/tudor/pdfcombine.svg)](https://packagist.org/packages/tudor/pdfcombine)
+[![Latest Version](https://img.shields.io/packagist/v/tudorr89/pdfcombiner.svg)](https://packagist.org/packages/tudorr89/pdfcombiner)
+[![License](https://img.shields.io/packagist/l/tudorr89/pdfcombiner.svg)](https://github.com/tudorr89/pdfcombiner/blob/main/LICENSE)
+[![PHP Version](https://img.shields.io/packagist/php-v/tudorr89/pdfcombiner.svg)](https://packagist.org/packages/tudorr89/pdfcombiner)
 
 A modern PHP package to combine multiple PDF files with page-level granularity. Built on TCPDF and FPDI for reliable rendering. Supports Laravel auto-discovery (10.x, 11.x, 12.x) and standalone usage.
 
@@ -18,7 +18,7 @@ Under the hood the package depends on [`tecnickcom/tcpdf`](https://github.com/te
 ## Installation
 
 ```bash
-composer require tudor/pdfcombine
+composer require tudorr89/pdfcombiner
 ```
 
 ### Laravel

@@ -7,12 +7,12 @@ namespace PdfCombine\Laravel\Facades;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static \PdfCombine\Contracts\PDFCombinerInterface addFile(string $path, array $pages = [])
- * @method static \PdfCombine\Contracts\PDFCombinerInterface addFiles(array $paths)
- * @method static \PdfCombine\Contracts\PDFCombinerInterface addRaw(string $content, string $filename = 'document.pdf', array $pages = [])
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface addFile(string $path, array<int|string, mixed> $pages = [])
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface addFiles(array<int, mixed> $paths)
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface addRaw(string $content, string $filename = 'document.pdf', array<int|string, mixed> $pages = [])
  * @method static \PdfCombine\Contracts\PDFCombinerInterface withOrientation(string $orientation)
  * @method static \PdfCombine\Contracts\PDFCombinerInterface withUnit(string $unit)
- * @method static \PdfCombine\Contracts\PDFCombinerInterface withPaperSize(string|array $size)
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface withPaperSize(string|array{0: float|int, 1: float|int} $size)
  * @method static bool save(string $outputPath)
  * @method static void download(string $filename = 'combined.pdf')
  * @method static string stream(string $filename = 'combined.pdf')
