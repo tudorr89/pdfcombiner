@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/packagist/l/tudor/pdfcombine.svg)](https://github.com/tudorr89/pdfcombiner/blob/main/LICENSE)
 [![PHP Version](https://img.shields.io/packagist/php-v/tudor/pdfcombine.svg)](https://packagist.org/packages/tudor/pdfcombine)
 
-A modern PHP package to combine multiple PDF files with page-level granularity. Built on TCPDF and FPDI for reliable rendering. Supports Laravel auto-discovery and standalone usage.
+A modern PHP package to combine multiple PDF files with page-level granularity. Built on TCPDF and FPDI for reliable rendering. Supports Laravel auto-discovery (10.x, 11.x, 12.x) and standalone usage.
 
 ---
 
@@ -131,6 +131,18 @@ $combiner->addFile('/path/to/doc.pdf', [1, 3]);        // pages 1 and 3 only
 $combiner->addFile('/path/to/doc.pdf', range(5, 10));  // pages 5 through 10
 ```
 
+### `addFiles(array $paths): self`
+
+Add multiple files at once. Accepts plain paths or `[path, pages]` tuples.
+
+```php
+$combiner->addFiles([
+    '/path/to/cover.pdf',
+    ['/path/to/body.pdf', [1, 2, 3]],
+    '/path/to/back.pdf',
+]);
+```
+
 ### `addRaw(string $content, string $filename = 'document.pdf', array $pages = []): self`
 
 Add PDF content from a raw binary string (e.g. from an HTTP response, database BLOB, or upload stream).
@@ -148,13 +160,23 @@ Combine all added files and write the result to `$outputPath`. Returns `true` on
 $combiner->addFile('a.pdf')->addFile('b.pdf')->save('combined.pdf');
 ```
 
-### `download(string $filename = 'combined.pdf'): never`
+### `download(string $filename = 'combined.pdf'): void`
 
-Send the combined PDF to the browser as a download and terminate execution.
+Send the combined PDF to the browser as a download (sends `Content-Disposition: attachment` headers + body). Does **not** call `exit` — middleware and terminating callbacks still run.
 
 ```php
 $combiner->download('quarterly-report.pdf');
 ```
+
+> In Laravel, prefer streaming the body yourself so you stay on the full response pipeline:
+>
+> ```php
+> return response()->streamDownload(
+>     fn () => print($combiner->stream()),
+>     'quarterly-report.pdf',
+>     ['Content-Type' => 'application/pdf'],
+> );
+> ```
 
 ### `stream(string $filename = 'combined.pdf'): string`
 
@@ -187,10 +209,18 @@ Return the number of files currently queued.
 
 ### `reset(): self`
 
-Clear all queued files and reset orientation / unit / paper size to defaults.
+Clear all queued files. Preserves orientation / unit / paper size so the same configured instance can be reused.
 
 ```php
 $combiner->reset();
+```
+
+### `resetConfig(): self`
+
+Restore orientation / unit / paper size to their defaults (`P` / `mm` / `A4`). Does not touch the file queue.
+
+```php
+$combiner->resetConfig();
 ```
 
 ---

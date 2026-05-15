@@ -7,18 +7,20 @@ namespace PdfCombine\Laravel\Facades;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static self addFile(string $path, array $pages = [])
- * @method static self addRaw(string $content, string $filename = 'document.pdf', array $pages = [])
- * @method static self withOrientation(string $orientation)
- * @method static self withUnit(string $unit)
- * @method static self withPaperSize(string $size)
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface addFile(string $path, array $pages = [])
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface addFiles(array $paths)
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface addRaw(string $content, string $filename = 'document.pdf', array $pages = [])
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface withOrientation(string $orientation)
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface withUnit(string $unit)
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface withPaperSize(string|array $size)
  * @method static bool save(string $outputPath)
- * @method static never download(string $filename = 'combined.pdf')
+ * @method static void download(string $filename = 'combined.pdf')
  * @method static string stream(string $filename = 'combined.pdf')
  * @method static string blob()
  * @method static int getPageCount()
  * @method static int getFileCount()
- * @method static self reset()
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface reset()
+ * @method static \PdfCombine\Contracts\PDFCombinerInterface resetConfig()
  *
  * @see \PdfCombine\PDFCombiner
  */

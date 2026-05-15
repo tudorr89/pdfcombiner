@@ -18,15 +18,13 @@ class PdfCombineServiceProvider extends ServiceProvider
             'pdfcombine'
         );
 
-        $this->app->singleton(PDFCombinerInterface::class, function (Application $app) {
-            $combiner = new PDFCombiner;
+        $this->app->bind(PDFCombinerInterface::class, function (Application $app): PDFCombiner {
+            $config = $app['config']->get('pdfcombine', []);
 
-            $combiner
-                ->withOrientation($app['config']->get('pdfcombine.orientation', 'P'))
-                ->withUnit($app['config']->get('pdfcombine.unit', 'mm'))
-                ->withPaperSize($app['config']->get('pdfcombine.paper_size', 'A4'));
-
-            return $combiner;
+            return (new PDFCombiner)
+                ->withOrientation($config['orientation'] ?? PDFCombinerInterface::ORIENTATION_PORTRAIT)
+                ->withUnit($config['unit'] ?? PDFCombinerInterface::UNIT_MM)
+                ->withPaperSize($config['paper_size'] ?? PDFCombinerInterface::SIZE_A4);
         });
 
         $this->app->alias(PDFCombinerInterface::class, 'pdfcombine');
@@ -34,11 +32,16 @@ class PdfCombineServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->publishes([
-            __DIR__ . '/../../config/pdfcombine.php' => config_path('pdfcombine.php'),
-        ], 'pdfcombine-config');
+        if ($this->app->runningInConsole()) {
+            $this->publishes([
+                __DIR__ . '/../../config/pdfcombine.php' => $this->app->configPath('pdfcombine.php'),
+            ], 'pdfcombine-config');
+        }
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function provides(): array
     {
         return [PDFCombinerInterface::class, 'pdfcombine'];

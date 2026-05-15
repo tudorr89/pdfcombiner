@@ -24,19 +24,33 @@ interface PDFCombinerInterface
     public const SIZE_LETTER = 'Letter';
     public const SIZE_LEGAL = 'Legal';
 
+    /**
+     * @param  array<int|string, mixed>  $pages
+     */
     public function addFile(string $path, array $pages = []): self;
 
+    /**
+     * @param  array<int, mixed>  $paths
+     */
+    public function addFiles(array $paths): self;
+
+    /**
+     * @param  array<int|string, mixed>  $pages
+     */
     public function addRaw(string $content, string $filename = 'document.pdf', array $pages = []): self;
 
     public function withOrientation(string $orientation): self;
 
     public function withUnit(string $unit): self;
 
-    public function withPaperSize(string $size): self;
+    /**
+     * @param  string|array{0: float|int, 1: float|int}  $size  TCPDF format string (e.g. "A4") or [width, height] in the current unit.
+     */
+    public function withPaperSize(string|array $size): self;
 
     public function save(string $outputPath): bool;
 
-    public function download(string $filename = 'combined.pdf'): never;
+    public function download(string $filename = 'combined.pdf'): void;
 
     public function stream(string $filename = 'combined.pdf'): string;
 
@@ -47,4 +61,6 @@ interface PDFCombinerInterface
     public function getFileCount(): int;
 
     public function reset(): self;
+
+    public function resetConfig(): self;
 }

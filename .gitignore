@@ -8,3 +8,4 @@
 .phpunit.cache
 /coverage/
 /build/
+CLAUDE.md
