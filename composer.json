@@ -1,0 +1,59 @@
+{
+    "name": "tudor/pdfcombine",
+    "description": "A modern PHP package to combine multiple PDF files with page-level granularity. Supports Laravel auto-discovery and standalone usage.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "pdf",
+        "combine",
+        "merge",
+        "laravel",
+        "pdftk",
+        "ghostscript",
+        "fpdi",
+        "tcpdf"
+    ],
+    "authors": [
+        {
+            "name": "Tudor",
+            "email": "tudor@example.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "setasign/fpdi": "^2.6",
+        "tecnickcom/tcpdf": "^6.7",
+        "illuminate/support": "^11.0",
+        "illuminate/filesystem": "^11.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "orchestra/testbench": "^9.0",
+        "phpstan/phpstan": "^1.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "PdfCombine\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PdfCombine\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "PdfCombine\\Laravel\\PdfCombineServiceProvider"
+            ],
+            "aliases": {
+                "PDFCombine": "PdfCombine\\Laravel\\Facades\\PDFCombine"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
